@@ -1,16 +1,18 @@
-"use client";
+import { auth } from "@clerk/nextjs/server";
+import { redirect } from "next/navigation";
 
-import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
+export default async function Home() {
+  const { isAuthenticated, redirectToSignIn, orgId } = await auth();
 
-export default function Home() {
+  if (!isAuthenticated) return redirectToSignIn();
+
+  if (!orgId) {
+    return redirect("/org-selection");
+  }
+
   return (
-    <Button
-      onClick={function () {
-        toast.success("Success!!!!!");
-      }}
-    >
-      Click me!
-    </Button>
+    <section>
+      <h1>Hello</h1>
+    </section>
   );
 }
